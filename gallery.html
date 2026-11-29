@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Debayan Das</title>
+  <meta name="description" content="Photo gallery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="home" href="index.html">Debayan Das</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1 class="page-title">Gallery</h1>
+      <div class="gallery" data-gallery></div>
+      <p class="empty glass" data-gallery-empty hidden>No photos here yet.</p>
+    </div>
+  </main>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button class="pause" type="button">Close</button>
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p>Department of Physics and Astronomy, Western University, London, Ontario, Canada</p>
+      <p>Last updated November 2026</p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
