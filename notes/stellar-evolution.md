@@ -8,7 +8,7 @@ How a star changes over its life is set almost entirely by one number: its mass.
 
 A star spends most of its life fusing hydrogen into helium in its core. During this phase it sits on the *main sequence*, and its luminosity rises steeply with mass, roughly
 
-$$ L \propto M^{\,3.5}. $$
+$$ L \propto M^{3.5}. $$
 
 Because luminosity grows so much faster than the available fuel ($\propto M$), massive stars burn out quickly while low-mass stars live for billions of years.
 
