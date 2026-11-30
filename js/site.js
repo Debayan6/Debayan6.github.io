@@ -57,7 +57,7 @@ const PROJECTS = [
     linkText: "AstroVoigtFit on GitHub",
   },
 ];
-const SLIDE_SECONDS = 6;
+const SLIDE_SECONDS = 4;
 
 const REPO = "debayan6/debayan6.github.io";
 const IMAGE = /\.(png|jpe?g|webp|gif|svg)$/i;
