@@ -4,12 +4,66 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Notes | Debayan Das</title>
-  <meta name="description" content="Notes by Debayan Das.">
+  <meta name="description" content="Written notes on topics in stellar astrophysics and astrochemistry by Debayan Das.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Spectral:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
-  <script data-goatcounter="https://debayan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" crossorigin="anonymous">
+  <style>
+    /* Notes book layout */
+    .book { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 13rem; gap: 2.5rem; align-items: start; }
+    .chapters { position: sticky; top: 4.5rem; align-self: start; max-height: calc(100vh - 6rem); overflow-y: auto; font-family: var(--sans); }
+    .chapters h2 { font-size: 0.8rem; text-transform: none; letter-spacing: 0; color: var(--faint); font-weight: 700; margin: 0 0 0.7rem; }
+    .chapters ul { list-style: none; margin: 0; padding: 0; }
+    .chapters li { margin: 0; }
+    .chapters a { display: block; padding: 0.4rem 0.7rem; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 0.96rem; line-height: 1.3; border-left: 2px solid transparent; }
+    .chapters a:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
+    .chapters a.on { color: var(--oiii-strong); border-left-color: var(--oiii); background: rgba(95,208,196,0.08); }
+    .chapters a .soon { display: block; font-size: 0.72rem; color: var(--faint); }
+
+    .reading { min-width: 0; }
+    .reading article { max-width: 42rem; }
+    .reading h1 { font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.5rem); font-weight: 600; line-height: 1.15; margin: 0 0 0.3rem; letter-spacing: -0.01em; }
+    .reading .kicker { font-family: var(--sans); font-size: 0.86rem; font-weight: 700; color: var(--oiii); margin: 0 0 1.4rem; }
+    .reading h2 { font-size: 1.5rem; font-weight: 600; margin: 2.4rem 0 0.8rem; scroll-margin-top: 5rem; }
+    .reading h3 { font-size: 1.2rem; font-weight: 600; margin: 1.8rem 0 0.6rem; scroll-margin-top: 5rem; }
+    .reading p { margin: 0 0 1.1rem; }
+    .reading ul, .reading ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+    .reading li { margin: 0 0 0.4rem; }
+    .reading a { color: var(--oiii); }
+    .reading img { border-radius: 6px; border: 1px solid var(--edge); margin: 1.2rem 0; background: #fff; }
+    .reading blockquote { margin: 1.2rem 0; padding: 0.4rem 1.1rem; border-left: 3px solid var(--oiii); color: var(--muted); }
+    .reading code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; background: rgba(255,255,255,0.07); padding: 0.1em 0.35em; border-radius: 4px; }
+    .reading pre { background: rgba(255,255,255,0.05); border: 1px solid var(--edge); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+    .reading pre code { background: none; padding: 0; }
+    .reading table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.96rem; }
+    .reading th, .reading td { border: 1px solid var(--edge); padding: 0.5rem 0.7rem; text-align: left; }
+    .reading hr { border: none; border-top: 1px solid var(--edge); margin: 2rem 0; }
+    .reading .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.3rem 0; }
+    .wip { font-family: var(--sans); color: var(--muted); }
+
+    .onpage { position: sticky; top: 4.5rem; align-self: start; font-family: var(--sans); font-size: 0.9rem; }
+    .onpage h2 { font-size: 0.78rem; color: var(--faint); font-weight: 700; margin: 0 0 0.6rem; }
+    .onpage ul { list-style: none; margin: 0; padding: 0; }
+    .onpage a { display: block; padding: 0.22rem 0; color: var(--muted); text-decoration: none; line-height: 1.3; }
+    .onpage a.sub { padding-left: 0.9rem; font-size: 0.85rem; }
+    .onpage a:hover, .onpage a.on { color: var(--oiii-strong); }
+    .edit-link { margin-top: 1.4rem; font-size: 0.85rem; }
+
+    @media (max-width: 1040px) {
+      .book { grid-template-columns: 13rem minmax(0,1fr); }
+      .onpage { display: none; }
+    }
+    @media (max-width: 760px) {
+      .book { grid-template-columns: 1fr; gap: 1.2rem; }
+      .chapters { position: static; max-height: none; border-bottom: 1px solid var(--edge); padding-bottom: 1rem; }
+      .chapters ul { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+      .chapters a { border-left: none; border: 1px solid var(--edge); }
+      .chapters a.on { border-color: var(--oiii); }
+      .chapters a .soon { display: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -19,26 +73,38 @@
       <nav aria-label="Main">
         <a href="index.html">Home</a>
         <a href="publications.html">Publications</a>
-        <a href="about.html" aria-current="page">About</a>
+        <a href="notes.html" aria-current="page">Notes</a>
+        <a href="about.html">About</a>
       </nav>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <h1 class="page-title">Notes</h1>
-      <p class="lead-in">My notes on astrophysics and other important PDFs. Click one to open it.</p>
-      <div class="cards" data-notes></div>
-      <p class="empty glass" data-notes-empty hidden>No notes here yet.</p>
+      <div class="book">
+        <nav class="chapters" aria-label="Topics" data-chapters></nav>
+        <div class="reading">
+          <article data-article aria-live="polite"></article>
+        </div>
+        <nav class="onpage" aria-label="On this page" data-onpage hidden>
+          <h2>On this page</h2>
+          <ul></ul>
+        </nav>
+      </div>
     </div>
   </main>
 
   <footer>
     <div class="wrap">
       <p>Department of Physics and Astronomy, Western University, London, Ontario, Canada</p>
-      <p>Last updated November 2026</p>
+      <p>Notes are a work in progress.</p>
     </div>
   </footer>
-  <script src="js/site.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.11/purify.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="js/notes.js"></script>
 </body>
 </html>
