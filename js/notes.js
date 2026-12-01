@@ -19,7 +19,6 @@ const CHAPTERS = [
   { slug: "pahs",                         title: "PAHs",                         ready: false },
   { slug: "pulsations-in-agb-stars",      title: "Pulsations in AGB stars",      ready: false },
 ];
-const REPO_EDIT = "https://github.com/debayan6/debayan6.github.io/edit/main/notes/";
 
 const chaptersNav = document.querySelector("[data-chapters]");
 const articleEl = document.querySelector("[data-article]");
@@ -158,10 +157,6 @@ async function loadChapter(slug) {
     articleEl.querySelectorAll("img").forEach((im) => { im.loading = "lazy"; });
     typesetMath(articleEl);
     buildOnThisPage();
-    const edit = document.createElement("p");
-    edit.className = "edit-link";
-    edit.innerHTML = '<a href="' + REPO_EDIT + chapter.slug + '.md">Edit this note on GitHub</a>';
-    articleEl.appendChild(edit);
   } else {
     articleEl.innerHTML = "<h1>" + chapter.title + "</h1>" +
       '<p class="wip">This note is still being written. Check back soon.</p>';
