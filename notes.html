@@ -14,7 +14,14 @@
     /* Notes book layout */
     .book { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 13rem; gap: 2.5rem; align-items: start; }
     .chapters { position: sticky; top: 4.5rem; align-self: start; max-height: calc(100vh - 6rem); overflow-y: auto; font-family: var(--sans); }
-    .chapters h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); font-weight: 700; margin: 0 0 1.1rem; padding-left: 1.5rem; }
+    .chaptersbox summary { list-style: none; cursor: pointer; }
+    .chaptersbox summary::-webkit-details-marker { display: none; }
+    .clabel { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); font-weight: 700; margin: 0 0 1.1rem; padding-left: 1.5rem; }
+    .ccur { display: none; }
+    @media (min-width: 761px) {
+      .chaptersbox > ul { display: block; }   /* always show the rail on wide screens */
+      .chaptersbox summary { cursor: default; }
+    }
     .chapters ul { list-style: none; margin: 0; padding: 0; position: relative; }
     .chapters ul::before { content: ""; position: absolute; left: 4px; top: 0.9rem; bottom: 0.9rem; width: 1px; background: var(--edge); }
     .chapters li { margin: 0; }
@@ -74,14 +81,13 @@
     }
     @media (max-width: 760px) {
       .book { grid-template-columns: 1fr; gap: 1.2rem; }
-      .chapters { position: static; max-height: none; border-bottom: 1px solid var(--edge); padding-bottom: 1rem; }
-      .chapters h2 { padding-left: 0; }
-      .chapters ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-      .chapters ul::before { display: none; }
-      .chapters a { padding: 0.4rem 0.85rem; border: 1px solid var(--edge); border-radius: 999px; }
-      .chapters a::before { display: none; }
-      .chapters a.on { border-color: var(--oiii); }
-      .chapters a .soon { display: none; }
+      .chapters { position: static; max-height: none; border-bottom: 1px solid var(--edge); padding-bottom: 0.6rem; margin-bottom: 0.4rem; }
+      .chaptersbox summary { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0; }
+      .clabel { margin: 0; padding-left: 0; }
+      .ccur { display: block; color: var(--oiii-strong); font-weight: 600; font-size: 0.95rem; }
+      .chaptersbox summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 1.15rem; line-height: 1; }
+      .chaptersbox[open] summary::after { content: "\2013"; }
+      .chapters ul { margin-top: 0.9rem; }
     }
   </style>
 </head>

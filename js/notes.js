@@ -24,12 +24,16 @@ const chaptersNav = document.querySelector("[data-chapters]");
 const articleEl = document.querySelector("[data-article]");
 const onpageNav = document.querySelector("[data-onpage]");
 
-/* Sidebar */
+/* Sidebar: a collapsible "Contents" rail - open on wide screens, tap-to-open on phones */
+const isWide = () => window.matchMedia("(min-width: 761px)").matches;
 const links = {};
+const chaptersBox = document.createElement("details");
+chaptersBox.className = "chaptersbox";
+chaptersBox.open = isWide();
+const summary = document.createElement("summary");
+summary.innerHTML = '<span class="clabel">Contents</span><span class="ccur"></span>';
+chaptersBox.appendChild(summary);
 const ul = document.createElement("ul");
-const head = document.createElement("h2");
-head.textContent = "Contents";
-chaptersNav.appendChild(head);
 CHAPTERS.forEach((c) => {
   const li = document.createElement("li");
   const a = document.createElement("a");
@@ -45,7 +49,11 @@ CHAPTERS.forEach((c) => {
   ul.appendChild(li);
   links[c.slug] = a;
 });
-chaptersNav.appendChild(ul);
+chaptersBox.appendChild(ul);
+chaptersNav.appendChild(chaptersBox);
+const summaryCurrent = summary.querySelector(".ccur");
+function setChapterSummary(t) { summaryCurrent.textContent = t; }
+window.addEventListener("resize", () => { if (isWide()) chaptersBox.open = true; });
 
 function slugifyHeading(text) {
   return text.toLowerCase().replace(/[^\w]+/g, "-").replace(/^-+|-+$/g, "");
@@ -144,6 +152,8 @@ async function loadChapter(slug) {
   const chapter = CHAPTERS.find((c) => c.slug === slug) || CHAPTERS[0];
   Object.values(links).forEach((a) => a.classList.remove("on"));
   if (links[chapter.slug]) links[chapter.slug].classList.add("on");
+  setChapterSummary(chapter.title);
+  if (!isWide()) chaptersBox.open = false;
 
   let md = null;
   try {
